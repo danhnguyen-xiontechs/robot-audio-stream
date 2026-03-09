@@ -1,0 +1,8 @@
+az acr login --name acrpxpspokedev001spoke
+docker build -t acrpxpspokedev001spoke.azurecr.io/robot-edge:918 . -f .\Dockerfile
+docker push acrpxpspokedev001spoke.azurecr.io/robot-edge:918
+
+*change version into yaml file*
+cd deployment/robot-edge
+az aks get-credentials --resource-group rg-pxp-spoke-dev-001-spoke --name aks-pxp-spoke-dev-001-spoke
+helm upgrade --install robot-edge . --version 1.0.0 --values .\values.yaml  --reuse-values -n pxp-dev
